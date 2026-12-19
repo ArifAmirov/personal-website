@@ -44,6 +44,11 @@
     .nav-links { display: flex; gap: 2rem; list-style: none; }
     .nav-links a { color: var(--muted); font-size: 0.9rem; transition: color 0.2s; }
     .nav-links a:hover { color: var(--text); text-decoration: none; }
+    @media (max-width: 760px) {
+      nav { padding: 0.8rem 1rem; }
+      .nav-links { gap: 0.8rem; }
+      .nav-links a { font-size: 0.8rem; }
+    }
 
     /* ── Sections ── */
     section { padding: 6rem 2rem; max-width: 960px; margin: 0 auto; }
@@ -142,6 +147,67 @@
       border-radius: 100px; font-weight: 500;
     }
 
+    /* ── Featured project ── */
+    #projects { border-top: 1px solid var(--border); }
+    .project-card {
+      overflow: hidden; background: var(--bg2); border: 1px solid var(--border);
+      border-radius: calc(var(--radius) + 4px);
+    }
+    .project-intro { padding: 1.75rem 1.75rem 0; }
+    .project-intro p { max-width: 720px; color: var(--muted); line-height: 1.8; }
+    .project-meta { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1rem; }
+    .project-meta span {
+      padding: 0.35rem 0.7rem; border: 1px solid var(--border);
+      border-radius: 100px; color: var(--accent2); font-size: 0.78rem;
+    }
+    .project-grid {
+      display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 0.9fr);
+      gap: 1.75rem; padding: 1.75rem; align-items: start;
+    }
+    .project-video {
+      position: relative; overflow: hidden; aspect-ratio: 16 / 9;
+      border-radius: var(--radius); background: #020617;
+    }
+    .project-video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    .project-video-caption { color: var(--muted); font-size: 0.8rem; margin-top: 0.75rem; }
+    .zone-panel h3 { font-size: 1.1rem; margin-bottom: 0.4rem; }
+    .zone-panel > p { color: var(--muted); font-size: 0.9rem; line-height: 1.65; }
+    .zone-map {
+      display: grid; grid-template-columns: repeat(5, minmax(38px, 1fr));
+      grid-template-rows: repeat(5, 58px); gap: 0.4rem;
+      max-width: 500px; margin: 1.25rem auto 0.75rem;
+    }
+    .zone-button {
+      border: 1px solid var(--border); border-radius: 9px;
+      background: var(--bg); color: var(--muted); font: inherit;
+      font-size: 0.75rem; font-weight: 700; cursor: pointer;
+      transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.2s;
+    }
+    .zone-button:hover { border-color: var(--accent); color: var(--text); transform: translateY(-2px); }
+    .zone-button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .zone-car {
+      grid-column: 2 / 5; grid-row: 2 / 5;
+      overflow: hidden; border: 1px solid var(--border); border-radius: 12px;
+      background: #d7d2ca; position: relative;
+    }
+    .zone-car img { display: block; width: 100%; height: 100%; object-fit: contain; object-position: center; }
+    .zone-readout {
+      border-left: 3px solid var(--accent); background: var(--bg);
+      border-radius: 0 var(--radius) var(--radius) 0; padding: 1rem 1.1rem;
+      min-height: 95px; margin-top: 1rem;
+    }
+    .zone-readout strong { display: block; color: var(--accent2); font-size: 0.82rem; margin-bottom: 0.25rem; }
+    .zone-readout p { color: var(--muted); font-size: 0.88rem; line-height: 1.6; }
+    .project-flow {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem;
+      padding: 0 1.75rem 1.75rem;
+    }
+    .flow-step { border-top: 1px solid var(--border); padding-top: 1rem; }
+    .flow-step span { color: var(--accent); font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+    .flow-step h4 { font-size: 0.92rem; margin: 0.25rem 0; }
+    .flow-step p { color: var(--muted); font-size: 0.82rem; line-height: 1.6; }
+    .project-note { padding: 0 1.75rem 1.5rem; color: var(--muted); font-size: 0.75rem; }
+
     /* ── Skills ── */
     #skills { border-top: 1px solid var(--border); }
     .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.25rem; }
@@ -192,8 +258,14 @@
     /* ── Responsive ── */
     @media (max-width: 640px) {
       .about-grid { grid-template-columns: 1fr; }
-      .nav-links { gap: 1rem; }
+      nav { flex-wrap: wrap; gap: 0.4rem; padding: 0.65rem 1rem; }
+      .nav-links { order: 3; width: 100%; justify-content: space-between; gap: 0.35rem; }
+      .nav-links a { font-size: 0.72rem; }
       .btn-outline { margin-left: 0; margin-top: 0.75rem; }
+      .project-grid { grid-template-columns: 1fr; padding: 1.25rem; }
+      .project-intro { padding: 1.25rem 1.25rem 0; }
+      .project-flow { grid-template-columns: 1fr; padding: 0 1.25rem 1.25rem; }
+      .project-note { padding: 0 1.25rem 1.25rem; }
     }
   </style>
 </head>
@@ -206,6 +278,7 @@
       <li><a href="#about">About</a></li>
       <li><a href="#services">Services</a></li>
       <li><a href="#experience">Experience</a></li>
+      <li><a href="#projects">Projects</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
     <button class="theme-toggle" onclick="document.body.classList.toggle('light'); this.textContent = document.body.classList.contains('light') ? '🌙 Dark' : '☀️ Light'">☀️ Light</button>
@@ -435,6 +508,70 @@
     </div>
   </section>
 
+  <!-- Featured Project -->
+  <section id="projects">
+    <p class="section-label">Featured Project</p>
+    <h2>Parking Crash Detection</h2>
+    <div class="divider"></div>
+    <article class="project-card">
+      <div class="project-intro">
+        <p>
+          I led development of the deep learning model that used accelerometer signals
+          to predict a collision zone around the vehicle. The vehicle was divided into
+          12 almost equally sized zones, following the natural boundaries of its shape.
+        </p>
+        <div class="project-meta" aria-label="Project details">
+          <span>€1.5M program</span><span>6-person team</span><span>Deep learning</span><span>Accelerometer signals</span>
+        </div>
+      </div>
+      <div class="project-grid">
+        <div>
+          <div class="project-video">
+            <iframe
+              src="https://www.youtube-nocookie.com/embed/NF_wB5Npis0"
+              title="Parking collision feature demonstration"
+              loading="lazy"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowfullscreen></iframe>
+          </div>
+          <p class="project-video-caption">Product demonstration video</p>
+        </div>
+        <div class="zone-panel">
+          <h3>Explore the 12-zone concept</h3>
+          <p>Select a zone to explore the schematic. The model used accelerometer signals to predict which zone around the vehicle was associated with a collision.</p>
+          <div class="zone-map" role="group" aria-label="Illustrative 12-zone vehicle map">
+            <button class="zone-button" style="grid-column:2;grid-row:1" data-zone="1" aria-pressed="true" aria-label="Zone 1">01</button>
+            <button class="zone-button" style="grid-column:3;grid-row:1" data-zone="2" aria-pressed="false" aria-label="Zone 2">02</button>
+            <button class="zone-button" style="grid-column:4;grid-row:1" data-zone="3" aria-pressed="false" aria-label="Zone 3">03</button>
+            <button class="zone-button" style="grid-column:1;grid-row:2" data-zone="4" aria-pressed="false" aria-label="Zone 4">04</button>
+            <button class="zone-button" style="grid-column:1;grid-row:3" data-zone="5" aria-pressed="false" aria-label="Zone 5">05</button>
+            <button class="zone-button" style="grid-column:1;grid-row:4" data-zone="6" aria-pressed="false" aria-label="Zone 6">06</button>
+            <button class="zone-button" style="grid-column:2;grid-row:5" data-zone="7" aria-pressed="false" aria-label="Zone 7">07</button>
+            <button class="zone-button" style="grid-column:3;grid-row:5" data-zone="8" aria-pressed="false" aria-label="Zone 8">08</button>
+            <button class="zone-button" style="grid-column:4;grid-row:5" data-zone="9" aria-pressed="false" aria-label="Zone 9">09</button>
+            <button class="zone-button" style="grid-column:5;grid-row:2" data-zone="10" aria-pressed="false" aria-label="Zone 10">10</button>
+            <button class="zone-button" style="grid-column:5;grid-row:3" data-zone="11" aria-pressed="false" aria-label="Zone 11">11</button>
+            <button class="zone-button" style="grid-column:5;grid-row:4" data-zone="12" aria-pressed="false" aria-label="Zone 12">12</button>
+            <div class="zone-car">
+              <img src="assets/bmwtopdown.png" alt="BMW iX3 Neue Klasse photographed from above" loading="lazy" />
+            </div>
+          </div>
+          <div class="zone-readout" aria-live="polite">
+            <strong id="zone-title">Zone 01 selected</strong>
+            <p id="zone-description">A schematic zone selection. The illustration explains the 12-zone concept and does not reproduce the production zone map.</p>
+          </div>
+        </div>
+      </div>
+      <div class="project-flow" aria-label="Model workflow">
+        <div class="flow-step"><span>01 · Input</span><h4>Accelerometer signals</h4><p>Signals provide the motion data used by the model.</p></div>
+        <div class="flow-step"><span>02 · Model</span><h4>Deep learning inference</h4><p>The model interprets the signals to predict a collision zone.</p></div>
+        <div class="flow-step"><span>03 · Output</span><h4>One of 12 zones</h4><p>The prediction identifies a zone arranged around the vehicle’s shape.</p></div>
+      </div>
+      <p class="project-note">The interactive vehicle map is a conceptual illustration; it does not represent the exact production zone boundaries or model output.</p>
+    </article>
+  </section>
+
   <!-- Skills -->
   <section id="skills">
     <p class="section-label">Toolkit</p>
@@ -500,6 +637,18 @@
   <footer>
     <p>© 2026 Arif Amirov · Berlin, Germany</p>
   </footer>
+
+  <script>
+    document.querySelectorAll('.zone-button').forEach((button) => {
+      button.addEventListener('click', () => {
+        document.querySelectorAll('.zone-button').forEach((item) => item.setAttribute('aria-pressed', 'false'));
+        button.setAttribute('aria-pressed', 'true');
+        const zoneNumber = String(button.dataset.zone).padStart(2, '0');
+        document.getElementById('zone-title').textContent = `Zone ${zoneNumber} selected`;
+        document.getElementById('zone-description').textContent = 'A schematic zone selection. The illustration explains the 12-zone concept and does not reproduce the production zone map.';
+      });
+    });
+  </script>
 
 </body>
 </html>
